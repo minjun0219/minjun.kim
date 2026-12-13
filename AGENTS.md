@@ -9,7 +9,7 @@ runtime server — the site deploys to Cloudflare Workers as static assets only.
 
 ## Commands
 
-The package manager is **pnpm**; Node version is pinned in `.nvmrc` (24).
+The package manager is **pnpm**; Node version is pinned in `.nvmrc` (26).
 
 - `pnpm build` — 정적 사이트 생성 (SSR 번들 → 클라이언트 번들 → `dist/`)
 - `pnpm preview` — `wrangler dev` 로 `dist/` 서빙
