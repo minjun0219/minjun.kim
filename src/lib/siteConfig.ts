@@ -31,13 +31,23 @@ export const AUTHOR_PROFILES = [
  * 오지 않는다. 그래서 이 이름으로 페이지를 만들면 안 되고(배포돼도 보이지 않는다), 이 경로로 가는
  * 링크는 hx-boost 하면 안 된다 — 다른 앱의 HTML 이 이 사이트 body 에 스왑된다.
  */
-export const APP_PATHS = ['/mdwire', '/ogpeek'] as const;
+export const APP_PATHS = ['/mdwire', '/ogpeek', '/fe-quiz'] as const;
 
 /**
  * 앱(`APP_PATHS`)이 내는 sitemap. 크롤러는 호스트 루트의 robots.txt 만 읽으므로 하위 경로 앱은 자기
  * robots.txt 로 sitemap 을 알릴 수 없다 — 이 사이트의 robots.txt 가 대신 싣는다.
  */
-export const APP_SITEMAPS = ['/mdwire/sitemap.xml', '/ogpeek/sitemap.xml'] as const;
+export const APP_SITEMAPS = [
+  '/mdwire/sitemap.xml',
+  '/ogpeek/sitemap.xml',
+  '/fe-quiz/sitemap.xml',
+] as const;
+
+/**
+ * 앱(`APP_PATHS`)이 검색에서 빼려는 경로. sitemap 과 같은 이유로 하위 경로 앱의 robots.txt 는 읽히지 않으므로
+ * 이 사이트 robots.txt 가 `Disallow:` 줄로 대신 싣는다. fe-quiz 의 `/r/` 은 라운드마다 만드는 1:1 공유 링크다.
+ */
+export const APP_DISALLOWS = ['/fe-quiz/r/'] as const;
 
 /**
  * 앱(`APP_PATHS`)의 llms.txt. llms.txt 규약은 사이트 루트의 `/llms.txt` 를 기준으로 하므로, 하위 경로 앱의

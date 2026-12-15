@@ -124,7 +124,7 @@ PostHog 프로젝트 설정으로 켜도 **에러 없이 아무것도 수집되�
 - 영어 페이지가 `description` 을 넘기지 않으면 `SITE_DESCRIPTION_EN` 이 기본값이다(`resolveMeta`).
 - `_headers` 의 HTML 캐시 규칙에 `/en`·`/en/*` 이 따로 있다. 영어 페이지를 늘려도 여기는 손댈 필요 없다.
 
-**`/mdwire`·`/ogpeek` 은 이 사이트 페이지가 아니다** — 다른 Worker 가 서빙하는 프로젝트 사이트다. 규칙은
+**`/mdwire`·`/ogpeek`·`/fe-quiz` 는 이 사이트 페이지가 아니다** — 다른 Worker 가 서빙하는 프로젝트 사이트다. 규칙은
 아래 「프로젝트 사이트」 절.
 
 **SEO·LLM 사본** (`src/lib/seo/*`):
@@ -302,7 +302,7 @@ htmx 4 는 공식 업그레이드 가이드와 체커를 패키지에 동봉한�
 repo 는 경로·라우팅·같은 origin 에 관한 판단을 이 repo 에 묻는다.
 
 **자리와 주소**
-- 앱 자리는 최상위 `/<이름>/`. 지금 예약된 이름은 `mdwire`·`ogpeek`(`siteConfig.ts` 의 `APP_PATHS`) — 이 사이트에
+- 앱 자리는 최상위 `/<이름>/`. 지금 예약된 이름은 `mdwire`·`ogpeek`·`fe-quiz`(`siteConfig.ts` 의 `APP_PATHS`) — 이 사이트에
   같은 이름으로 페이지를 만들지 않는다(배포돼도 보이지 않는다). 앱이 늘면 `APP_PATHS` 에 먼저 추가한다.
 - 앱 루트의 정식 주소는 **끝 슬래시**(`/mdwire/`, `/ogpeek/`). 그 아래 경로는 앱 프레임워크의 기본 형태를 따른다
   — 이 사이트의 "trailing slash 없음" 규칙은 이 사이트 페이지에만 적용된다.
@@ -324,6 +324,8 @@ repo 는 경로·라우팅·같은 origin 에 관한 판단을 이 repo 에 묻�
     (`mdwire-site-old-host-prefixed`: `/mdwire/…` → `https://minjun.kim` + 경로, `mdwire-site-old-host`: 그 외 →
     `https://minjun.kim/mdwire` + 경로, 쿼리 보존). 병행 서빙에 쓰던 URL Rewrite `mdwire-site-subpath` 는 되돌릴 때
     쓰려고 꺼 둔 채 남겨 두었다.
+  - fe-quiz: `fe-quiz.minjun.dev` 는 병행 서빙 없이 fe-quiz Worker 가 경로째 `https://minjun.kim/fe-quiz/…` 로
+    301 한다(fe-quiz repo `lib/legacy-redirect.ts`).
   - ogpeek: `ogpeek.minjun.dev` 는 ogpeek Worker 가 경로를 재작성해 병행 서빙한다. `ogpeek.dev` 도 200 으로
     응답한다(2026-10-04 확인, 서빙 방식은 ogpeek repo 가 안다).
 
@@ -332,7 +334,8 @@ repo 는 경로·라우팅·같은 origin 에 관한 판단을 이 repo 에 묻�
   콘텐츠에서 앱으로 가는 링크는 `https://minjun.kim/<이름>/…` 절대 주소로 쓴다(이력서 포함).
   옛 허브 `/projects` 는 about 으로 301 이다.
 - 크롤러는 호스트 루트의 robots.txt 만 읽으므로 앱은 자기 robots.txt 로 sitemap 을 알릴 수 없다. 앱 sitemap 은
-  `APP_SITEMAPS` 에 추가해 이 사이트 robots.txt 의 `Sitemap:` 줄로 낸다.
+  `APP_SITEMAPS` 에 추가해 이 사이트 robots.txt 의 `Sitemap:` 줄로 낸다. 검색에서 뺄 앱 경로는 `APP_DISALLOWS` 로
+  `Disallow:` 줄을 낸다.
 - llms.txt 도 사이트 루트의 `/llms.txt` 가 기준이라, 앱 llms.txt 는 `APP_LLMS` 에 추가해 이 사이트 llms.txt 의
   「프로젝트」 절에서 링크한다.
 
