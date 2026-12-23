@@ -1,6 +1,7 @@
-// slim 번들: 코어만. 확장(예외·Web Vitals·자동 수집·녹화 등)은 하나도 들어 있지 않아서
-// 옵션이나 프로젝트 설정으로 켜도 동작하지 않는다. 넣으려면 `__extensionClasses` 로 직접 넘겨야
-// 하는데, `dist/extension-bundles` 는 트리 셰이킹이 안 돼 확장 하나만 가져와도 전부 딸려 온다.
+// slim 번들: 코어만. 확장(예외·자동 수집·녹화 등)은 `extensionClasses` 로 넘긴 것만 동작하고,
+// 옵션이나 프로젝트 설정으로는 켜지지 않는다. 여기서는 Web Vitals 하나만 넘긴다 — 묶음을 통째로
+// 펼치면(`...AnalyticsExtensions`) 자동 수집·히트맵 코드까지 번들에 들어온다.
+import { AnalyticsExtensions } from 'posthog-js/dist/extension-bundles';
 import posthog from 'posthog-js/dist/module.slim';
 import { THEME_CYCLE, THEME_STORAGE_KEY, type Theme } from '@/lib/theme';
 import { initWebMcp } from './webmcp';
@@ -62,6 +63,11 @@ function initAnalytics() {
     autocapture: false,
     disable_session_recording: true,
     disable_surveys: true,
+    // 측정 코드(web-vitals)는 번들에 없고, 켜져 있을 때 프록시의 `/static/` 에서 따로 받는다.
+    capture_performance: { web_vitals: true },
+    extensionClasses: {
+      webVitalsAutocapture: AnalyticsExtensions.webVitalsAutocapture,
+    },
   });
 
   const capturePageview = () => {
